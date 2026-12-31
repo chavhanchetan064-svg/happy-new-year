@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #090019, #310052, #75004d);
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+.card {
+    width: 90%;
+    max-width: 450px;
+    padding: 40px 25px;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 25px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 35px #ff00aa55;
+    animation: appear 1.5s ease;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: #ffccff;
+    text-shadow: 0 0 20px #ff00cc;
+}
+
+.year {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #ffd700;
+    margin: 15px 0;
+    text-shadow: 0 0 25px orange;
+}
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+button {
+    background: linear-gradient(45deg, #ff0080, #ff8c00);
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 0 15px #ff0080;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+#surprise {
+    display: none;
+    margin-top: 25px;
+    color: #ffd6f5;
+    font-size: 1.1rem;
+}
+
+.heart {
+    font-size: 30px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.3); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.sparkle {
+    position: absolute;
+    animation: fall 5s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    from { transform: translateY(-100px) rotate(0); }
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="heart">❤️</div>
+
+    <h1>Happy New Year</h1>
+
+    <div class="year">2027</div>
+
+    <p>
+        May this new year bring you<br>
+        endless happiness, beautiful memories,<br>
+        success and lots of love! ✨
+    </p>
+
+    <button onclick="showSurprise()">
+        Click for a Surprise 🎁
+    </button>
+
+    <div id="surprise">
+        🥹❤️ You are one of the special people
+        I wish to keep in my life.
+        <br><br>
+        May your 2027 be as beautiful as your smile! 💖
+        <br><br>
+        Always Stay Happy! 🫶
+    </div>
+</div>
+
+<script>
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+}
+
+const emojis = ["✨", "💖", "🎆", "⭐", "❤️"];
+
+for (let i = 0; i < 35; i++) {
+    let star = document.createElement("div");
+    star.className = "sparkle";
+    star.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.animationDuration = (3 + Math.random() * 5) + "s";
+    star.style.animationDelay = Math.random() * 5 + "s";
+    document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
